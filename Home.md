@@ -1,4 +1,4 @@
-These instructions explain how to go from raw .lsm images of organoids to measurements of morphological features. The instructions will also include how to analyze some example data that can be found in example_data / before. Once the instructions are complete the example data should resemble example_data / after. 
+These instructions explain how to go from raw .lsm images of organoids to measurements of morphological features. The instructions will also walk you through analyzing some example data that can be found in example_data / before. Once the instructions are complete the example data should resemble example_data / after. 
 
 Assumptions made by the code:
 * All images you want to analyze are in one folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
@@ -18,7 +18,7 @@ First, check for any imaging artifacts by opening each image in FIJI. Use Image 
 
 Next, we want to make sure none of the images are of duplicate organoids. Open all images in FIJI and use Image --> Stacks --> Z Project to quickly compare the organoids. If any images are the same organoid, put one of the images in the "excluded" folder. 
 
-### Run the image preparation script (set channels, exclude extra slices, make XZ slices).
+### Run the image preparation script.
 
 Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel)
 
