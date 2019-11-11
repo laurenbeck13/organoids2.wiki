@@ -11,7 +11,16 @@ Assumptions made by the code:
 
 Make a folder in your directory called "excluded". This is where we will put any images we acquired that we do not want to analyze. 
 
-First, check for any imaging artifacts by opening each image in FIJI. Use Image --> Stacks --> Orthogonal Views (Shift-Command-H) and check to make sure each stack is free of imaging artifacts. If the image has ANY of the following problems, put it in the "excluded" folder.
+First, check to make sure none of the images have any of artifacts below. I wrote an ImageJ plugin, check_images_for_artifacts.ijm, to make this go faster. You can install it in ImageJ or FIJI through Plugins -> Macros -> Install. 
+
+1. Run the macro through Plugins -> Macros -> check_images_for_artifacts.
+2. You will be prompted to select the folder that the images are in. 
+
+Common artifacts:
+
+for any imaging artifacts by opening each image in FIJI. 
+
+Use Image --> Stacks --> Orthogonal Views (Shift-Command-H) and check to make sure each stack is free of imaging artifacts. If the image has ANY of the following problems, put it in the "excluded" folder.
 * Organoid is flat on the bottom. I believe this happens when the fixation destroys the Matrigel and the organoid gets flattened against the bottom of the glass. 
 * The upper part of the organoid appears stretched. I believe this happens when part of the organoid was beyond the working distance of the objective and moving the objective upwards doesn't bring the objective closer to the sample, but rather lifts the sample off the stage.
 * At least half of the organoid has not been captured. You can tell because the approximate diameter of the organoid never appears to decrease.
