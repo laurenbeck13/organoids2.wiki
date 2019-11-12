@@ -11,9 +11,9 @@ Assumptions made by the code:
 
 Make a folder in your directory called "excluded". This is where we will put any images we acquired that we do not want to analyze. 
 
-Then, check to make sure none of the images have any artifacts. I wrote an ImageJ plugin, check_images_for_artifacts.ijm, to make this go faster. You can install it in ImageJ or FIJI through Plugins -> Macros -> Install. 
+Then, check to make sure none of the images have any artifacts. I wrote an ImageJ macro to make this go faster, though you can also do this manually. 
 
-1. Run the macro through Plugins -> Macros -> check_images_for_artifacts.
+1. Run the macro through Plugins -> Macros -> run -> check_images_for_artifacts.ijm (in the folder containing all the organoids2 code).
 2. You will be prompted to select the folder that the images are in. 
 3. The plugin will (slowly) open each image and the orthogonal views. Check the image for any artifacts. If there are any artifacts in the image, write down the name of the image. Click "OK" when you are done. 
 4. Repeat until you have gone through all the images in the folder.
@@ -24,7 +24,12 @@ Common artifacts:
 * The upper part of the organoid appears stretched. I believe this happens when part of the organoid was beyond the working distance of the objective and moving the objective upwards doesn't bring the objective closer to the sample, but rather lifts the sample off the stage.
 * At least half of the organoid has not been captured. You can tell because the approximate diameter of the organoid never appears to decrease.
 
-Next, we want to make sure none of the images are of duplicate organoids. Open all images in FIJI and use Image --> Stacks --> Z Project to quickly compare the organoids. If any images are the same organoid, put one of the images in the "excluded" folder. 
+Next, we want to make sure none of the images are of duplicate organoids. I wrote an ImageJ macro to make this go faster, though you can also do this manually. 
+
+1. Run the macro through Plugins -> Macros -> run -> open_max_merge_of_all_images.ijm (in the folder containing all the organoids2 code).
+2. You will be prompted to select the folder that the images are in. The plugin will then open each image as a max merge. 
+3. Repeat steps 1 - 2 for each folder containing data from the same sample.
+4. Compare the images to make sure no two images are of the same organoid. If any images are duplicates, move one to the "excluded" folder.  
 
 ### Run the image preparation script.
 
