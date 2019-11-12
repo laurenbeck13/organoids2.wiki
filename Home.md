@@ -13,7 +13,7 @@ Make a folder in your directory called "excluded". This is where we will put any
 
 Then, check to make sure none of the images have any artifacts. I wrote an ImageJ macro to make this go faster, though you can also do this manually. 
 
-1. Run the macro through Plugins -> Macros -> run -> check_images_for_artifacts.ijm (in the folder containing all the organoids2 code).
+1. In FIJI, run the macro through Plugins -> Macros -> run -> check_images_for_artifacts.ijm (in the folder containing all the organoids2 code).
 2. You will be prompted to select the folder that the images are in. 
 3. The plugin will (slowly) open each image and the orthogonal views. Check the image for any artifacts. If there are any artifacts in the image, write down the name of the image. Click "OK" when you are done. 
 4. Repeat until you have gone through all the images in the folder.
@@ -26,7 +26,7 @@ Common artifacts:
 
 Next, we want to make sure none of the images are of duplicate organoids. I wrote an ImageJ macro to make this go faster, though you can also do this manually. 
 
-1. Run the macro through Plugins -> Macros -> run -> open_max_merge_of_all_images.ijm (in the folder containing all the organoids2 code).
+1. In FIJI, run the macro through Plugins -> Macros -> run -> open_max_merge_of_all_images.ijm (in the folder containing all the organoids2 code).
 2. You will be prompted to select the folder that the images are in. The plugin will then open each image as a max merge. 
 3. Repeat steps 1 - 2 for each folder containing data from the same sample.
 4. Compare the images to make sure no two images are of the same organoid. If any images are duplicates, move one to the "excluded" folder.  
