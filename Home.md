@@ -19,8 +19,7 @@ First, check to make sure none of the images have any artifacts. I wrote an Imag
 
 Common artifacts:
 
-* Organoid is flat on the bottom. I believe this happens when the fixation destroys the Matrigel and the organoid gets flattened against the bottom of the glass. [https://github.com/laurenbeck13/organoids2/blob/master/example_artifacts/not_to_organoid_middle.png](EXAMPLE)
-
+* Organoid is flat on the bottom. I believe this happens when the fixation destroys the Matrigel and the organoid gets flattened against the bottom of the glass.
 * The upper part of the organoid appears stretched. I believe this happens when part of the organoid was beyond the working distance of the objective and moving the objective upwards doesn't bring the objective closer to the sample, but rather lifts the sample off the stage.
 * At least half of the organoid has not been captured. You can tell because the approximate diameter of the organoid never appears to decrease.
 
