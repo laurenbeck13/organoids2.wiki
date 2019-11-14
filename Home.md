@@ -9,13 +9,12 @@ Assumptions made by the code:
 
 ### Exclude any images you do not want to analyze.
 
-First, check to make sure none of the images have any artifacts. I wrote an ImageJ macro to make this go faster, though you can also do this manually. 
+First, check to make sure none of the images have any artifacts. 
 
-1. In FIJI, run the macro through Plugins -> Macros -> run -> check_images_for_artifacts.ijm (in the folder containing all the organoids2 code).
-2. You will be prompted to select the folder that the images are in. 
-3. The plugin will (slowly) open each image and the orthogonal views. Check the image for any artifacts. If there are any artifacts in the image, write down the name of the image. Click "OK" when you are done. 
+1. Open an image in FIJI. 
+2. Go Image -> Stacks -> Orthogonal Views (or Command-Shift-H) to open the orthogonal views.
+3. Check the image for any artifacts. If there are any artifacts in the image, write down the name of the image. 
 4. Repeat until you have gone through all the images in the folder.
-5. Write down the name of any image with artifacts.
 
 Common artifacts:
 
