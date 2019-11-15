@@ -3,6 +3,7 @@ These instructions explain how to go from raw .lsm images of organoids to morpho
 Assumptions made by the code:
 * All images you want to analyze are in one folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
 * The images in this folder are all the same type of organoid (all MDCK or all enteroid).
+* There is only 1 organoid to analyze in each image. There can be more than 1 organoid in the image, but only 1 will be analyzed.
 * This repository and [rajlabimagetools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Home) repositories are on MATLAB's path. 
 
 # Step 1: Prepare the images.
@@ -13,12 +14,12 @@ First, check to make sure none of the images have any artifacts.
 
 1. Open an image in FIJI. 
 2. Go Image -> Stacks -> Orthogonal Views (or Command-Shift-H) to open the orthogonal views.
-3. Check the image for any artifacts. If there are any artifacts in the image, write down the name of the image. 
+3. Check the image for any artifacts. If there are any artifacts in the image, write down the name of the image. Generally, I only exclude an image if I am confident that there is an artifact. If I am unsure, I keep the image. 
 4. Repeat until you have gone through all the images in the folder.
 
 Common artifacts:
 
-* [Organoid is flat on the bottom.](https://github.com/laurenbeck13/organoids2/blob/master/example_artifacts/smushed.png) I believe this happens when the fixation destroys the Matrigel and the organoid gets flattened against the bottom of the glass. 
+* [Organoid is flat on the bottom.](https://github.com/laurenbeck13/organoids2/blob/master/example_artifacts/smushed.png) I believe this happens when the fixation destroys the Matrigel and the organoid gets flattened against the bottom of the glass. This is the mot common artifact and the trickiest to identify. I usually look for there to be corners in the organoid where it is presumably meeting the glass. 
 * [The upper part of the organoid appears stretched.](https://github.com/laurenbeck13/organoids2/blob/master/example_artifacts/stretched.png) I believe this happens when part of the organoid was beyond the working distance of the objective and moving the objective upwards doesn't bring the objective closer to the sample, but rather lifts the sample off the stage. 
 * [At least half of the organoid has not been captured.](https://github.com/laurenbeck13/organoids2/blob/master/example_artifacts/not_to_organoid_middle.png) You can tell because the approximate diameter of the organoid never appears to decrease. 
 
