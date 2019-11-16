@@ -35,13 +35,13 @@ Next, make a folder in your directory called "excluded". Put any artifact or dup
 
 ### Run the image preparation script.
 
-Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel)
+Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel) and creating a file with image information (pixel size, image size, etc).
 
 1. Make the folder MATLAB's working directory. 
 2. Run the image preparation script. 
 
 ```matlab
-organoids2.prepare_images;
+>> organoids2.prepare_images;
 ```
 
 3. Answer what type of organoids these are (MDCK or Intestine).
