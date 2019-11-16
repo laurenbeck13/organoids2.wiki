@@ -1,4 +1,4 @@
-These instructions explain how to go from raw .lsm images of organoids to morphology measurements. The instructions will also walk you through analyzing some example data that can be found in example_data / before. Once the instructions are complete the example data should resemble example_data / after. 
+These instructions explain how to go from raw .lsm images of organoids to morphology measurements. 
 
 Assumptions made by the code:
 * All images you want to analyze are in one folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
