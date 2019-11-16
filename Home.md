@@ -4,6 +4,7 @@ Assumptions made by the code:
 * All images you want to analyze are in one folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
 * The images in this folder are all the same type of organoid (all MDCK or all enteroid).
 * All the images in this folder have the same order of channels (for example, the first channel is always DAPI, etc).
+* The images in the folder are all named posZZZ.lsm where ZZZ is a unique number like 001 or 010. 
 * There is only 1 organoid to analyze in each image. There can be more than 1 organoid in the image, but only 1 will be analyzed.
 * This repository and [rajlabimagetools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Home) repositories are on MATLAB's path. 
 
