@@ -37,9 +37,16 @@ Next, make a folder in your directory called "excluded". Put any artifact or dup
 
 Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel)
 
-Make the folder MATLAB's working directory. 
+1. Make the folder MATLAB's working directory. 
+2. Run the image preparation script. 
 
-Run the image preparation script. 
+```matlab
+organoids2.prepare_images;
+```
+
+3. Answer what type of organoids these are (MDCK or Intestine).
+4. Answer if you want to crop the stacks in z. This is leftover from when the images needed to be sent to Quantius. In the current pipeline you do not need to crop stacks in z, so you can say no. 
+5. Answer what fluorophore each channel corresponds to. The code assumes that all images in this folder have the same order of channels (for example, the first channel is always DAPI, etc). 
 
 # Step 2: Segment All Structures of Interest (organoid, lumens, buds, nuclei)
 
