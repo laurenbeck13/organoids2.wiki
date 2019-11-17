@@ -42,7 +42,7 @@ Next, we want to prepare the images to be analyzed by the pipeline. This involve
 2. Run the image preparation script. 
 
 ```matlab
->> organoids2.prepare_images;
+organoids2.prepare_images;
 ```
 
 3. Answer what type of organoids these are (MDCK or Intestine).
@@ -50,6 +50,40 @@ Next, we want to prepare the images to be analyzed by the pipeline. This involve
 5. Answer what fluorophore each channel corresponds to. The code assumes that all images in this folder have the same order of channels (for example, the first channel is always DAPI, etc). 
 
 # Step 2: Segment All Structures of Interest (organoid, lumens, buds, nuclei)
+
+The instructions in this section apply to any structure that you want to segment, but I will refer to segmenting the whole organoid as an example. For each structure you want to segment, make a folder called segmentations_X where X is nuclei, lumens, organoid, or buds. 
+
+### Guess the 2D Segmentation
+
+1. Make the segmentations_organoid folder MATLAB's working directory.
+
+```matlab
+cd segmentations_organoid;
+```
+
+### Review the 2D Segmentation
+
+1. Make the segmentations_organoid folder MATLAB's working directory.
+
+```matlab
+cd segmentations_organoid;
+```
+
+### Guess the 3D Segmentation
+
+1. Make the segmentations_organoid folder MATLAB's working directory.
+
+```matlab
+cd segmentations_organoid;
+```
+
+### Review the 3D Segmentation
+
+1. Make the segmentations_organoid folder MATLAB's working directory.
+
+```matlab
+cd segmentations_organoid;
+```
 
 # Step 3: Identify Cell Types
 
