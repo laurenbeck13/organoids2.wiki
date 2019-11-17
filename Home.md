@@ -61,6 +61,12 @@ The instructions in this section apply to any structure that you want to segment
 cd segmentations_organoid;
 ```
 
+2. Guess the 2D segmentation.
+
+```matlab
+organoids2.guess_2D_segmentations;
+```
+
 ### Review the 2D Segmentation
 
 1. Make the segmentations_organoid folder MATLAB's working directory.
