@@ -8,9 +8,9 @@ Assumptions made by the code:
 * There is only 1 organoid to analyze in each image. There can be more than 1 organoid in the image, but only 1 will be analyzed.
 * This repository and [rajlabimagetools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Home) repositories are on MATLAB's path. 
 
-You can track the progress of a data folder through the pipeline [here](https://docs.google.com/spreadsheets/d/1WiNA5tVkElODaS1GQZpwjVqiHkCc8kshDjeoZHDIs0s/edit#gid=1077563429). Each row is a folder containing images of organoids from a single perturbation. 
+You can track the progress of a data folder through the pipeline [here](https://docs.google.com/spreadsheets/d/1WiNA5tVkElODaS1GQZpwjVqiHkCc8kshDjeoZHDIs0s/edit#gid=1077563429). There is a row for each folder containing images of organoids from a single perturbation. 
 
-I also use [this](https://docs.google.com/spreadsheets/d/1ig6Kg6uO7GvfrAPRDQRUFizgQhmrKPnaGhqO7N5VK40/edit#gid=0) document to record details about each experiment round. Each row is a 8-well chamber where each well has a different perturbation. 
+I also use [this](https://docs.google.com/spreadsheets/d/1ig6Kg6uO7GvfrAPRDQRUFizgQhmrKPnaGhqO7N5VK40/edit#gid=0) document to record details about each sample. There is a row for each sample, where a sample is an 8-well chamber where each well has a different perturbation.  
 
 # Step 1: Prepare the images.
 
