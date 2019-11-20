@@ -1,14 +1,14 @@
 These instructions explain how to go from raw .lsm images of organoids to morphology measurements. 
 
 Assumptions made by the code:
-* All images you want to analyze are in one folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
-* The images in this folder are all the same type of organoid (all MDCK or all enteroid).
-* All the images in this folder have the same order of channels (for example, the first channel is always DAPI, etc).
-* The images in the folder are all named posZZZ.lsm where ZZZ is a unique number like 001 or 010. 
+* All images you want to analyze are in one folder. I will refer to this folder as the main folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
+* The images in the main folder are all the same type of organoid (all MDCK or all enteroid).
+* All the images in the main folder have the same order of channels (for example, the first channel is always DAPI, etc).
+* The images in the main folder are all named posZZZ.lsm where ZZZ is a unique number like 001 or 010. 
 * There is only 1 organoid to analyze in each image. There can be more than 1 organoid in the image, but only 1 will be analyzed.
 * This repository and [rajlabimagetools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Home) repositories are on MATLAB's path. 
 
-You can track the progress of a data folder through the pipeline [here](https://docs.google.com/spreadsheets/d/1WiNA5tVkElODaS1GQZpwjVqiHkCc8kshDjeoZHDIs0s/edit#gid=1077563429). There is a row for each folder containing images of organoids from a single perturbation. 
+You can track the progress of a particular main folder through the pipeline [here](https://docs.google.com/spreadsheets/d/1WiNA5tVkElODaS1GQZpwjVqiHkCc8kshDjeoZHDIs0s/edit#gid=1077563429). There is a row for each main folder containing images of organoids from a single perturbation. 
 
 I also use [this](https://docs.google.com/spreadsheets/d/1ig6Kg6uO7GvfrAPRDQRUFizgQhmrKPnaGhqO7N5VK40/edit#gid=0) document to record details about each sample. There is a row for each sample, where a sample is an 8-well chamber where each well has a different perturbation.  
 
@@ -21,7 +21,7 @@ First, check to make sure none of the images have any artifacts.
 1. Open an image in FIJI. 
 2. Go Image -> Stacks -> Orthogonal Views (or Command-Shift-H) to open the orthogonal views.
 3. Check the image for any artifacts. If there are any artifacts in the image, write down the name of the image. Generally, I only exclude an image if I am confident that there is an artifact. If I am unsure, I keep the image. 
-4. Repeat until you have gone through all the images in the folder.
+4. Repeat until you have gone through all the images in the main folder.
 
 Common artifacts:
 
@@ -32,17 +32,17 @@ Common artifacts:
 Next, we want to make sure none of the images are of duplicate organoids. I wrote an ImageJ macro to make this go faster, though you can also do this manually. 
 
 1. In FIJI, run the macro through Plugins -> Macros -> run -> open_max_merge_of_all_images.ijm (in the folder containing all the organoids2 code).
-2. You will be prompted to select the folder that the images are in. The plugin will then open each image as a max merge. 
-3. Repeat steps 1 - 2 for each folder containing data from the same sample (if, for example, the same well was imaged on two different days).
+2. You will be prompted to select the main folder that the images are in. The plugin will then open each image as a max merge. 
+3. Repeat steps 1 - 2 for each main folder containing data from the same sample (if, for example, the same well was imaged on two different days).
 4. Compare the images to make sure no two images are the same organoid. Write down the name of any duplicate images. 
 
-Next, make a folder in your directory called "excluded". Put any artifact or duplicate images in this folder. The code will ignore these images for the rest of the analysis.
+Next, make a folder in your main folder called "excluded". Put any artifact or duplicate images in this "excluded" folder. The code will ignore these images for the rest of the analysis.
 
 ### Run the image preparation script.
 
 Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel) and creating a file with image information (pixel size, image size, etc).
 
-1. Make the folder MATLAB's working directory. 
+1. Make the main folder MATLAB's working directory. 
 2. Run the image preparation script. 
 
 ```matlab
@@ -51,24 +51,55 @@ organoids2.prepare_images;
 
 3. Answer what type of organoids these are (MDCK or Intestine).
 4. Answer if you want to crop the stacks in z. This is leftover from when the images needed to be sent to Quantius. In the current pipeline you do not need to crop stacks in z, so you can say no. 
-5. Answer what fluorophore each channel corresponds to. The code assumes that all images in this folder have the same order of channels (for example, the first channel is always DAPI, etc). 
+5. Answer what fluorophore each channel corresponds to. The code assumes that all images in this main folder have the same order of channels (for example, the first channel is always DAPI, etc). 
 
 # Step 2: Segment All Structures of Interest (organoid, lumens, buds, nuclei)
 
-The instructions in this section apply to any structure that you want to segment, but I will refer to segmenting the whole organoid as an example. For each structure you want to segment, make a folder called segmentations_X where X is nuclei, lumens, organoid, or buds. 
+The instructions in this section apply to any structure that you want to segment, but I will refer to segmenting the nuclei as an example. 
+
+1. For each structure you want to segment, make a folder called segmentations_X where X is nuclei, lumens, organoid, or buds. This folder should be in the main folder. 
 
 ### Guess the 2D Segmentation
 
-1. Make the segmentations_organoid folder MATLAB's working directory.
+1. Make the segmentations_nuclei folder MATLAB's working directory.
 
 ```matlab
-cd segmentations_organoid;
+cd segmentations_nuclei;
 ```
 
 2. Guess the 2D segmentation.
 
 ```matlab
 organoids2.guess_2D_segmentations;
+```
+
+3. Select the algorithm you want to use. Technically, you can use any algorithm for any structure (organoids, lumens, nuclei, buds), but certain algorithms are best for different structures (see below).
+* Using nucleaizer - useful for nuclei - This will prepare the data so that you can run nucleaizer (on the lab GPU). 
+* Using flood algorithm - useful for lumens and organoids - This will attempt the guess the segmentation automatically. 
+* Using GUI to draw on max merge - useful for buds - This will open a GUI that allows you to draw the 2D segmentation over the max merge of the image. It is useful when the 2D segmentation does not change much throughout the stack (i.e. for buds). 
+
+4. Depending on the algorithm you selected, continue the guessing.
+
+Nucleaizer
+A. Tell the code what channel you would like to use to guess the segmentations. For MDCK organoids, this is dapi for segmenting nuclei. 
+B. Copy the "slices_XY" and "slices_XZ" folders from the "segmentations_nuclei" folder to a USB drive.
+C. Plug that USB drive into the lab's GPU. 
+D.fdjklfds
+i. Do a thing
+ii. Do things
+
+Flood Algorithm
+A. Tell the code what tolerance you would like to use. This tolerance is the expected intensity difference between the background and the structure of interest. For MDCK organoids, 3000 works well for lumens and 1000 works well for organoid. 
+B. Tell the code what channel you would like to use to guess the segmentations. For MDCK organoids, this is gfp for segmenting lumens and organoid. For Intestine organoids, this is tmr for segmenting lumens and organoid. 
+C. Sometimes, when looking at the results from this algorithm in the next step (reviewing the guessed segmentations), I do not like the results. You can re-run the code with different tolerances to try and correct this. 
+
+GUI to Draw on Max Merge
+A. Simply using the GUI to draw the segmentations you need. Though you only see the max merge of the stack, the segmentations you draw will be applied to each slice. You will be able to fine tune them in the next step.
+
+5. Once you have finished guessing the segmentations, prepare them for review.
+
+```matlab
+organoids2.prepare_2D_segmentations_for_review;
 ```
 
 ### Review the 2D Segmentation
