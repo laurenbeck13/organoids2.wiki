@@ -85,9 +85,29 @@ organoids2.guess_2D_segmentations;
 A. Tell the code what channel you would like to use to guess the segmentations. For MDCK organoids, this is dapi for segmenting nuclei. 
 B. Copy the "slices_XY" and "slices_XZ" folders from the "segmentations_nuclei" folder to a USB drive.
 C. Plug that USB drive into the lab's GPU. 
-D.fdjklfds
-i. Do a thing
-ii. Do things
+D. In the Command Prompt, change the directory to the one containing the nucleaizer code.
+
+```
+cd \Users\lab\Documents\nucleaizer\biomagdsb-master
+```
+
+E. In the Command Prompt, enter the virtual environment containing the relevant Python code.
+
+```
+env\Scripts\activate
+```
+F. In Notepad, open the start_prediction_fast.bat file (found in biomagdsb-master folder). Edit the line to store the path to the images to segment. Save the changes. For example, the line might read:
+
+set "images_dir=D:\slices_XY"
+
+G. Make sure the following folders are empty. This is important because all images in the first folder (NOT just the images in the directory you pointed the code to) are segmented.
+
+biomagdsb-master\kaggle_workflow\outputs\images
+biomagdsb-master\kaggle_workflow\outputs\presegment
+
+H. In the Command Prompt, run “start_prediction_fast”. 
+G. Once done, copy the contents of the "presegment" folder (in biomagdsb-master/kaggle_workflow/outputs) to a folder called "outputs" in the folder you just worked on. 
+H. Repeat for slices_XZ folder. This will segment the orthogonal images so we can connect the 2D segmentations into 3D segmentations.
 
 ##### Flood Algorithm
 
