@@ -106,7 +106,7 @@ biomagdsb-master\kaggle_workflow\outputs\images
 biomagdsb-master\kaggle_workflow\outputs\presegment
 
 H. In the Command Prompt, run “start_prediction_fast”. 
-G. Once done, copy the contents of the "presegment" folder (in biomagdsb-master/kaggle_workflow/outputs) to a folder called "outputs" in the folder you just worked on. 
+G. Once done, copy the contents of the "presegment" folder (in biomagdsb-master/kaggle_workflow/outputs) to a folder called "results" in the folder you just worked on. 
 H. Repeat for slices_XZ folder. This will segment the orthogonal images so we can connect the 2D segmentations into 3D segmentations.
 
 ##### Flood Algorithm
