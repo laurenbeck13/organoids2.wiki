@@ -16,7 +16,7 @@ I also use [this](https://docs.google.com/spreadsheets/d/1ig6Kg6uO7GvfrAPRDQRUFi
 
 # Instructions
 
-The [organoids2 repository](https://github.com/laurenbeck13/organoids2) (this repository) and [rajlabimagetools repository](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Home) must be on MATLAB's path. 
+The [organoids2 repository](https://github.com/laurenbeck13/organoids2) (this repository) and [rajlabimagetools repository](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Home) must be on MATLAB's path for each step.
 
 [Prepare Images](https://github.com/laurenbeck13/organoids2/wiki/Prepare-Images)
  
