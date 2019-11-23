@@ -119,16 +119,16 @@ Here, we can review (and change, if necessary) the segmentations from the prior 
     * You can use the button for each channel to toggle its visibility. The dropdown menu will change the color that channel is displayed in.
     * The radiobuttons next to each channel indicate which channel is used for any intensity calculations done by the tools.  
     * You can drag the contrast bar to make the images brighter. This will apply to all channels.
+    * You can move a segmentation by clicking and dragging within it.
+    * You can move an anchor point for a segmentation by clicking and dragging the anchor point. 
     * You must select (or hit the keyboard shortcut of) the tool each time you want to use it.
-        * You can move a segmentation by clicking and dragging within it.
-        * You can move an anchor point for a segmentation by clicking and dragging the anchor point. 
-            * Delete - Click on a segmentation to delete it. 
-            * Automatic - not yet working
-            * Flood - Click on a region in the image. Will "flood" outward from that point until the intensity of the radiobutton channel is greater/less the intensity of the point +/- the value in the box. 
-            * Draw - Manually draw a segmentation.
-            * Redraw - Manually re-draw part of a segmentation. 
-            * Split - Click a segmentation to split it into pieces. This works best with snowman-shaped segmentations that should be two ellipses. 
-            * Grow - Click a segmentation to make it larger (or smaller) by the number of pixels in the box (can be positive or negative).
+        * Delete - Click on a segmentation to delete it. 
+        * Automatic - not yet working
+        * Flood - Click on a region in the image. Will "flood" outward from that point until the intensity of the radiobutton channel is greater/less the intensity of the point +/- the value in the box. 
+        * Draw - Manually draw a segmentation.
+        * Redraw - Manually re-draw part of a segmentation. 
+        * Split - Click a segmentation to split it into pieces. This works best with snowman-shaped segmentations that should be two ellipses. 
+        * Grow - Click a segmentation to make it larger (or smaller) by the number of pixels in the box (can be positive or negative).
 
 1. You do not need to complete all the edits you want to make in one session. If you re-run the code, your prior work will be loaded. 
 
