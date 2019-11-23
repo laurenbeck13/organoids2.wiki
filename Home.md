@@ -1,5 +1,6 @@
 These instructions explain how to go from raw .lsm images of organoids to morphology measurements. 
 
+# How is the data organized?
 
 Assumptions made by the code:
 * All images you want to analyze are in one folder. I will refer to this folder as the main folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
@@ -12,6 +13,8 @@ Assumptions made by the code:
 You can track the progress of a particular main folder through the pipeline [here](https://docs.google.com/spreadsheets/d/1WiNA5tVkElODaS1GQZpwjVqiHkCc8kshDjeoZHDIs0s/edit#gid=1077563429). There is a row for each main folder containing images of organoids from a single perturbation. 
 
 I also use [this](https://docs.google.com/spreadsheets/d/1ig6Kg6uO7GvfrAPRDQRUFizgQhmrKPnaGhqO7N5VK40/edit#gid=0) document to record details about each sample. There is a row for each sample, where a sample is an 8-well chamber where each well has a different perturbation.  
+
+# Instructions
 
 [Prepare Images](https://github.com/laurenbeck13/organoids2/wiki/Prepare-Images)
  
