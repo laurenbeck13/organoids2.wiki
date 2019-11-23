@@ -13,7 +13,7 @@ You can track the progress of a particular main folder through the pipeline [her
 
 I also use [this](https://docs.google.com/spreadsheets/d/1ig6Kg6uO7GvfrAPRDQRUFizgQhmrKPnaGhqO7N5VK40/edit#gid=0) document to record details about each sample. There is a row for each sample, where a sample is an 8-well chamber where each well has a different perturbation.  
 
-# Prepare the images.
+# Prepare Images
 
 ### Exclude any images you do not want to analyze.
 
@@ -54,7 +54,7 @@ organoids2.prepare_images;
 4. Answer if you want to crop the stacks in z. This is leftover from when the images needed to be sent to Quantius. In the current pipeline you do not need to crop stacks in z, so you can say no. 
 5. Answer what fluorophore each channel corresponds to. The code assumes that all images in this main folder have the same order of channels (for example, the first channel is always DAPI, etc). 
 
-# Segment All Structures of Interest (organoid, lumens, buds, nuclei)
+# Segment All Structures
 
 The instructions in this section apply to any structure that you want to segment, but I will refer to segmenting the nuclei as an example. 
 
