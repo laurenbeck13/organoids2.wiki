@@ -1,1 +1,1 @@
-TBD
+1. Make the data folder MATLAB's working directory. 
