@@ -162,9 +162,3 @@ Here, we will convert the 2D segmentations to 3D.
 # Review the 3D Segmentation
 
 This currently does not work.
-
-1. Make the segmentations folder MATLAB's working directory.
-
-    ```matlab
-    >> cd segmentations_nuclei;
-    ```
