@@ -1,5 +1,6 @@
 These instructions explain how to go from raw .lsm images of organoids to morphology measurements. 
 
+
 Assumptions made by the code:
 * All images you want to analyze are in one folder. I will refer to this folder as the main folder. The name of that folder has the following structure wellXX_Y, where XX is the well number (01 - 08) and Y is the perturbation (normal, 0.5uMSU6668, day04, etc).
 * The images in the main folder are all the same type of organoid (all MDCK or all enteroid).
