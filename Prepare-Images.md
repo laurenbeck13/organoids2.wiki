@@ -1,4 +1,4 @@
-### Exclude any images you do not want to analyze.
+# Exclude any images you do not want to analyze.
 
 First, check to make sure none of the images have any artifacts. 
 
@@ -22,7 +22,7 @@ Next, we want to make sure none of the images are of duplicate organoids. I wrot
 
 Next, make a folder in your data folder called "excluded". Put any artifact or duplicate images in this "excluded" folder. The code will ignore these images for the rest of the analysis.
 
-### Run the image preparation script.
+# Run the image preparation script.
 
 Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel) and creating a file with image information (pixel size, image size, etc).
 
