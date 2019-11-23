@@ -1,6 +1,6 @@
 The instructions in this section apply to any structure that you want to segment, but I will refer to segmenting the nuclei as an example. 
 
-1. For each structure you want to segment, make a folder called segmentations_X where X is nuclei, lumens, organoid, or buds. This folder should be in the main folder. 
+1. For each structure you want to segment, make a folder called segmentations_X where X is nuclei, lumens, organoid, or buds. This folder should be in the data folder. 
 
 ### Guess the 2D Segmentation
 
