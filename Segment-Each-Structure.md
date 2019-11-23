@@ -60,8 +60,13 @@ Here, we will use an algorithm (of the user's choosing) to guess the 2D segmenta
         * biomagdsb-master\kaggle_workflow\outputs\images
         * biomagdsb-master\kaggle_workflow\outputs\presegment
 
-    1. In the Command Prompt, run “start_prediction_fast”. 
-    1. Once done, copy the contents of the "presegment" folder (in biomagdsb-master/kaggle_workflow/outputs) to a folder called "results" in the folder you just worked on. 
+    1. In the Command Prompt, start nucleaizer.
+
+        ```
+        $ start_prediction_fast
+        ```
+
+    1. Once done, copy the contents of the "biomagdsb-master/kaggle_workflow/outputs/presegment" folder to  "slices_XY/results" folder. 
     1. Repeat for the "slices_XZ" folder. This will segment the orthogonal images so we can connect the 2D segmentations into 3D segmentations.
     1. Plug the USB back into your computer and copy the files from both of the "results" folders to their respective folders in the main folder.  
         1. Alternatively, if you ran nucleaizer on images from many main folders, run the postprocessing script to put the result images in their proper folders. 
@@ -99,6 +104,23 @@ Here, we can review (and change, if necessary) the segmentations from the prior 
     ```matlab
     >> cd segmentations_nuclei;
     ```
+
+1. Start the GUI to review the segmentations.
+
+    ```matlab
+    >> organoids2.review_2D_segmentations;
+    ```
+
+1. Edit the segmentations as needed. 
+
+    * The letters/symbols in parentheses are the keyboard shortcuts for that button.
+    * You can change the slice/stack using the next/previous buttons or by entering the number of the slice/stack you want to go to. 
+    * You can zoom in or out of the image using the mouse scroll. 
+    * You can use the button for each channel to toggle its visibility. The dropdown menu will change the color that channel is displayed in.
+    * The radiobuttons next to each channel indicate which channel is used for any intensity calculations done by the tools.  
+    * You must select (or hit the keyboard shortcut of) the tool each time you want to use it.
+
+1. You do not need to complete all the edits you want to make in one session. If you re-run the code, your prior work will be loaded. 
 
 # Guess the 3D Segmentation
 
