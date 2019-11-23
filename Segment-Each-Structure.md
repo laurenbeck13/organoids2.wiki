@@ -1,8 +1,8 @@
 The instructions in this section apply to any structure that you want to segment, but I will refer to segmenting the nuclei as an example. 
 
-1. For each structure you want to segment, make a folder called segmentations_X where X is nuclei, lumens, organoid, or buds. This folder should be in the data folder. 
+# Guess the 2D Segmentation
 
-### Guess the 2D Segmentation
+1. For each structure you want to segment, make a folder called segmentations_X where X is nuclei, lumens, organoid, or buds. This folder should be in the data folder. 
 
 1. Make the segmentations_nuclei folder MATLAB's working directory.
 
@@ -23,7 +23,7 @@ organoids2.guess_2D_segmentations;
 
 4. Depending on the algorithm you selected, continue the guessing.
 
-##### Nucleaizer
+## Nucleaizer
 
 A. Tell the code what channel you would like to use to guess the segmentations. For MDCK organoids, this is dapi for segmenting nuclei. 
 B. Copy the "slices_XY" and "slices_XZ" folders from the "segmentations_nuclei" folder to a USB drive.
@@ -52,13 +52,13 @@ H. In the Command Prompt, run “start_prediction_fast”.
 G. Once done, copy the contents of the "presegment" folder (in biomagdsb-master/kaggle_workflow/outputs) to a folder called "results" in the folder you just worked on. 
 H. Repeat for slices_XZ folder. This will segment the orthogonal images so we can connect the 2D segmentations into 3D segmentations.
 
-##### Flood Algorithm
+## Flood Algorithm
 
 A. Tell the code what tolerance you would like to use. This tolerance is the expected intensity difference between the background and the structure of interest. For MDCK organoids, 3000 works well for lumens and 1000 works well for organoid. 
 B. Tell the code what channel you would like to use to guess the segmentations. For MDCK organoids, this is gfp for segmenting lumens and organoid. For Intestine organoids, this is tmr for segmenting lumens and organoid. 
 C. Sometimes, when looking at the results from this algorithm in the next step (reviewing the guessed segmentations), I do not like the results. You can re-run the code with different tolerances to try and correct this. 
 
-#####  GUI to Draw on Max Merge
+##  GUI to Draw on Max Merge
 A. Simply using the GUI to draw the segmentations you need. Though you only see the max merge of the stack, the segmentations you draw will be applied to each slice. You will be able to fine tune them in the next step.
 
 5. Once you have finished guessing the segmentations, prepare them for review.
@@ -67,7 +67,7 @@ A. Simply using the GUI to draw the segmentations you need. Though you only see 
 organoids2.prepare_2D_segmentations_for_review;
 ```
 
-### Review the 2D Segmentation
+# Review the 2D Segmentation
 
 1. Make the segmentations_organoid folder MATLAB's working directory.
 
@@ -75,7 +75,7 @@ organoids2.prepare_2D_segmentations_for_review;
 cd segmentations_organoid;
 ```
 
-### Guess the 3D Segmentation
+# Guess the 3D Segmentation
 
 1. Make the segmentations_organoid folder MATLAB's working directory.
 
@@ -83,7 +83,7 @@ cd segmentations_organoid;
 cd segmentations_organoid;
 ```
 
-### Review the 3D Segmentation
+# Review the 3D Segmentation
 
 1. Make the segmentations_organoid folder MATLAB's working directory.
 
