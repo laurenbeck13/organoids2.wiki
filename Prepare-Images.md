@@ -1,8 +1,8 @@
 # Exclude Artifact or Duplicate Images
 
-Here, we are going to check each image to make sure it does not have any artifacts. We will also make sure no images are of the same organoid. We will put these images in a folder so they are excluded from the rest of the analysis. 
+Here we will exclude any images with artifacts or of the same organoid from the rest of the analysis.
 
-1. First, check to make sure none of the images have any artifacts. 
+1. Check to make sure none of the images have any artifacts. 
 
     1. Open an image in FIJI. 
     2. Go Image -> Stacks -> Orthogonal Views (or Command-Shift-H) to open the orthogonal views.
@@ -26,14 +26,14 @@ Here, we are going to check each image to make sure it does not have any artifac
 
 # Run Image Preparation Script
 
-Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel) and creating a file with image information (pixel size, image size, etc).
+Next, we want to prepare the images to be analyzed by the pipeline. This involves converting the .lsm files to .tif files (one for each channel) and creating a .mat file with image information (pixel size, image size, etc).
 
 1. Make the data folder MATLAB's working directory. 
 2. Run the image preparation script. 
 
-```matlab
-organoids2.prepare_images;
-```
+    ```matlab
+    >> organoids2.prepare_images;
+    ```
 
 3. Answer what type of organoids these are (MDCK or Intestine).
 4. Answer if you want to crop the stacks in z. This is leftover from when the images needed to be sent to Quantius. In the current pipeline you do not need to crop stacks in z, so you can say no. 
