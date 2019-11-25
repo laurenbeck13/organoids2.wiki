@@ -24,6 +24,8 @@ The steps of the pipeline must be executed in order (see below). For example, if
 
 The only exception to this are the different parts of step 2. Each section of step 2 can be run independently and in any order.  
 
+![](https://github.com/laurenbeck13/organoids2/blob/master/organoids2_pipeline_diagram.png)
+
 [Step 1: Prepare Images](https://github.com/laurenbeck13/organoids2/wiki/Prepare-Images)
  
 [Step 2A: Segment Each Structure](https://github.com/laurenbeck13/organoids2/wiki/Segment-Each-Structure)
