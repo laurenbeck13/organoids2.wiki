@@ -2,7 +2,9 @@ These instructions explain how to go from raw .lsm images of organoids to morpho
 
 # How is the data organized?
 
-The images must be organized into folders. One folder should contain images of organoids from a single perturbation imaged on a single day. The name of the folder is always wellXX_Y, where XX is 01 - 08 (to represent what well of the 8-well chamber I was imaging) and Y is the name of the perturbation (normal, 1.6uMSU668, day04, etc). These folders are called data folders and the code is built to run on one data folder at a time. 
+The images must be organized into folders. These folders are called data folders and the code is built to run on a single data folder at a time. 
+
+One data folder should contain images of organoids from a single perturbation imaged on a single day. The name of the folder is always wellXX_Y, where XX is 01 - 08 (to represent what well of the 8-well chamber I was imaging) and Y is the name of the perturbation (normal, 1.6uMSU668, day04, etc). Note, I sometimes have folders titled wellXX_Y_Z where Z denotes some other meaning NOT used by the code. 
 
 All images in a data folder are named posZZZ.lsm where ZZZ is a unique position number (001, 002, etc).
 
