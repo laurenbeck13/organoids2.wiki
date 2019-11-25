@@ -20,7 +20,9 @@ I also use [this](https://docs.google.com/spreadsheets/d/1ig6Kg6uO7GvfrAPRDQRUFi
 
 The [organoids2](https://github.com/laurenbeck13/organoids2) repository (this repository) and [rajlabimagetools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Home) repository must be on MATLAB's path for each step.
 
-The steps of the pipeline must be executed in order (see below). For example, if you have completed step 4 (measured the features), and you change the segmentations (in step 2), you must re-run steps 3 and 4. The only exception to this are the different parts of step 2. Each section of step 2 can be run independently and in any order.  
+The steps of the pipeline must be executed in order (see below). For example, if you have completed step 4 (measured the features), and you change the segmentations (in step 2), you must re-run steps 3 and 4. This also means that if you re-run a particular step (or piece of code) you will write over the files generated in the last run.
+
+The only exception to this are the different parts of step 2. Each section of step 2 can be run independently and in any order.  
 
 [Step 1: Prepare Images](https://github.com/laurenbeck13/organoids2/wiki/Prepare-Images)
  
