@@ -142,16 +142,20 @@ Here, we will convert the 2D segmentations to 3D.
     >> cd segmentations_nuclei;
     ```
 
-1. Run the code to guess the 3D segmentation.
+1. Run the code to guess the 3D segmentation and select which algorithm you want to use. Alternatively, you can give the number of the algorithm you want to use as an input.
 
     ```matlab
     >> organoids2.guess_3D_segmentation;
     ```
+    or
 
-1. Select which algorithm you want to use to convert the segmentations to 3D.
+    ```matlab
+    >> organoids2.guess_3D_segmentation(1);
+    ```
 
-    * using orthogonal segmentations - use if you used nucleaizer (for nuclei)
-    * using connected components - use for everything else
+    * (1) using orthogonal segmentations - use if you used nucleaizer (for nuclei)
+    * (2) using connected components - use for everything else
+
 
 1. Run the code to prepare the guessed segmentations for review.
 
